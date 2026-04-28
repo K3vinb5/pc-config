@@ -1,0 +1,57 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+
+"" -- Enabled options --
+"Keep a "Border" around the editor when scrolling.
+set scrolloff=5
+set multicursor
+set showmode
+set showcmd
+set visualbell
+set clipboard+=unnamedplus
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set number
+set relativenumber
+
+" -- Custom personal keybind maps --
+map a i
+map s <Nop>
+nnoremap _ ^
+vnoremap _ ^
+onoremap _ ^
+
+" -- Leader key mapping --
+let mapleader = " "
+
+"" -- Map IDE actions to IdeaVim --
+nnoremap <leader>so :action GotoImplementation<CR>
+nnoremap <leader>sr :action ShowUsages<CR>
+nnoremap <leader>sd :action QuickJavaDoc<CR>
+nnoremap <leader>se :action ShowErrorDescription<CR>
+nnoremap <leader>bm :action ToggleBookmarkWithMnemonic<CR>
+nnoremap <leader>bs :action ShowBookmarks<CR>
+nnoremap <leader>ff :action SearchEverywhere<CR>
+nnoremap <leader>rn :action RenameElement<CR>
+nnoremap <leader>xm :action ExtractMethod<CR>
+nnoremap <Tab> :action NextTab<CR>
+nnoremap <S-Tab> :action PreviousTab<CR>
+nnoremap <leader>x :action CloseEditor<CR>
+nnoremap <Esc> :nohlsearch<CR>
+nnoremap <leader>fm :action ReformatCode<CR>
+nnoremap <leader>bk :action ToggleLineBreakpoint<CR>
+nnoremap <leader>bkk :action ViewBreakpoints<CR>
+nnoremap <leader>gf :action Forward<CR>
+nnoremap <leader>gb :action Back<CR>
+nnoremap <leader>bl :action Annotate<CR>
+nnoremap <leader>ca :action ShowIntentionActions<CR>
+nnoremap <leader>/ :action CommentByLineComment<CR>
+vnoremap <leader>/ :action CommentByLineComment<CR>
+
+" -- Enable IdeaVim plugins --
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'

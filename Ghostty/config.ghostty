@@ -1,0 +1,8 @@
+maximize = true
+quit-after-last-window-closed = true
+background-opacity = 0.90
+font-family = "Jetbrains Nerd Font"
+theme = Catppuccin Macchiato
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor

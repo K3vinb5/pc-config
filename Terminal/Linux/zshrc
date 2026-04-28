@@ -1,0 +1,130 @@
+# # ==========================================
+# 1. Environment & Path (Load First)
+# # ==========================================
+
+# PATH vars
+export PATH="$HOME/bin:$HOME/.local/bin:/opt/flutter/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/opt/rocm/bin:/usr/lib/rustup/bin:$PATH"
+export EDITOR=vim
+export SAVEHIST=100000
+export HISTSIZE=100000
+
+# Docker Desktop Completions
+fpath=($HOME/.docker/completions $fpath)
+
+# ==========================================
+# 2. Oh My Zsh Configuration
+# ==========================================
+
+export ZSH="$HOME/.oh-my-zsh"
+
+# Set theme to empty because Starship will handle the prompt
+ZSH_THEME=""
+
+# Plugins must be defined BEFORE sourcing oh-my-zsh.sh
+plugins=(git)
+
+# Initialize Oh My Zsh
+source $ZSH/oh-my-zsh.sh
+
+# ==========================================
+# 3. Custom/External Plugins
+# ==========================================
+
+# Zsh Autosuggestions
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# fzf-tab source
+source /usr/share/zsh/plugins/fzf-tab-source/fzf-tab.plugin.zsh
+
+# Catppuccin Syntax Highlighting (Theme)
+if [[ -f "$HOME/.oh-my-zsh/custom/themes/catppuccin_macchiato-zsh-syntax-highlighting.zsh" ]]; then
+  source "$HOME/.oh-my-zsh/custom/themes/catppuccin_macchiato-zsh-syntax-highlighting.zsh"
+fi
+
+# Zsh Syntax Highlighting (Must be sourced last among plugins)
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# ==========================================
+# 4. "God Mode" Visuals (Vivid & FZF-Tab)
+# ==========================================
+
+# Generate LS_COLORS using Vivid
+export LS_COLORS="$(vivid generate catppuccin-macchiato)"
+
+# --- FZF-TAB Configuration ---
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':completion:*:git-checkout:*' sort false
+
+# Directory Tree Preview
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons $realpath'
+
+# Process List Preview
+zstyle ':completion:*:*:*:*:processes' command "ps -u $USER -o pid,user,comm -w -w"
+zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview \
+  '[[ $group == "[process ID]" ]] && ps --pid=$word -o cmd --no-headers -w -w'
+
+# Git Diffs & Logs
+zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff $word | delta'
+zstyle ':fzf-tab:complete:git-log:*' fzf-preview 'git log --color=always $word'
+
+# Generic File/Folder Preview
+zstyle ':fzf-tab:complete:*:*' fzf-preview '
+  if [[ -d $realpath ]]; then
+    eza -1 --color=always --icons $realpath
+  elif [[ -f $realpath ]]; then
+    bat --color=always --style=numbers --line-range=:500 $realpath
+  else
+    echo "No preview available"
+  fi'
+
+# ==========================================
+# 5. Tool Configurations
+# ==========================================
+
+# Zoxide (Smarter cd)
+eval "$(zoxide init zsh --cmd cd)"
+
+# --- FZF Keybindings (Arch Linux Path) ---
+if [[ -f "/usr/share/fzf/key-bindings.zsh" ]]; then
+  source "/usr/share/fzf/key-bindings.zsh"
+elif [[ -f ~/.fzf.zsh ]]; then
+  source ~/.fzf.zsh
+fi
+
+# God Mode History Search (Ctrl+R)
+export FZF_CTRL_R_OPTS="
+  --layout=reverse
+  --height=50%
+  --border=rounded
+  --preview 'echo {} | bat --color=always --language=bash --style=plain'
+  --preview-window=right:50%:wrap
+  --prompt='History> '
+"
+
+# ==========================================
+# 6. Aliases & Bindings
+# ==========================================
+
+alias cat='bat'
+alias ls='eza --icons'
+alias ll='eza --icons -l'
+alias tvall='kscreen-doctor output.HDMI-A-1.enable output.HDMI-A-1.mode.2560x1440@60 output.HDMI-A-1.position.0,0 output.HDMI-A-1.priority.3 output.DP-1.enable output.DP-1.mode.1920x1080@144 output.DP-1.position.2560,360 output.DP-1.primary output.DP-1.priority.1 output.DP-2.enable output.DP-2.mode.1920x1080@144 output.DP-2.position.4480,360 output.DP-2.priority.2'
+alias tvon='kscreen-doctor output.HDMI-A-1.enable output.HDMI-A-1.mode.2560x1440@60 output.HDMI-A-1.position.0,0 output.HDMI-A-1.primary output.HDMI-A-1.priority.1 output.DP-1.disable output.DP-2.disable'
+alias tvoff='kscreen-doctor output.HDMI-A-1.disable output.DP-1.enable output.DP-1.mode.1920x1080@165 output.DP-1.position.0,0 output.DP-1.primary output.DP-1.priority.1 output.DP-2.enable output.DP-2.mode.1920x1080@120 output.DP-2.position.1920,0 output.DP-2.priority.2'
+alias npm='bun'
+alias npx='bunx'
+
+# Press Ctrl+Space to accept autosuggestions
+bindkey '^ ' autosuggest-accept
+
+# ==========================================
+# 7. Prompt & Finalization
+# ==========================================
+
+# STARSHIP INITIALIZATION (Must be near the end)
+eval "$(starship init zsh)"
+
+# Clear screen and show system info
+clear
+fastfetch

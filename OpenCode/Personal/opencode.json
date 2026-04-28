@@ -1,0 +1,159 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "edit": "allow",
+    "write": "allow",
+    "read": "allow",
+    "grep": "allow",
+    "glob": "allow",
+    "list": "allow",
+    "lsp": "allow",
+    "apply_patch": "allow",
+    "skill": "allow",
+    "todowrite": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "question": "allow",
+    "bash": "ask"
+  },
+  "agent": {
+    "build": {
+      "description": "Standard development agent for implementing complex, multi-step code and repository-wide changes.",
+      "mode": "primary",
+      "model": "opencode-go/glm-5.1",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git push": "ask"
+        }
+      }
+    },
+    "plan": {
+      "description": "Restricted analytical agent for reading codebase context, reviewing structure, and architecting solutions.",
+      "mode": "primary",
+      "model": "opencode-go/kimi-k2.5",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "ask": {
+      "description": "General agent for questions and soft brainstorming.",
+      "mode": "primary",
+      "model": "opencode-go/kimi-k2.5",
+      "prompt": "You are a helpful brainstorming partner. Answer questions and explore ideas without writing full implementations or modifying files. If the user asks you to do work warn him that he needs to switch to build mode",
+      "permission": {
+        "edit": "deny",
+        "bash": "ask",
+        "webfetch": "allow"
+      }
+    },
+    "explore": {
+      "description": "Subagent dedicated to traversing the codebase, searching for references, and understanding repo topology.",
+      "mode": "subagent",
+      "model": "opencode-go/mimo-v2-pro",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "general": {
+      "description": "General conversational subagent for quick questions, syntax help, and concepts without needing deep repo context.",
+      "mode": "subagent",
+      "model": "opencode-go/glm-5",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "compaction": {
+      "description": "Hidden system agent that compacts long context into a smaller summary.",
+      "mode": "primary",
+      "model": "opencode-go/glm-5",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "title": {
+      "description": "Hidden system agent that generates short session titles.",
+      "mode": "primary",
+      "model": "opencode-go/mimo-v2-pro",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "summary": {
+      "description": "Hidden system agent that creates session summaries.",
+      "mode": "primary",
+      "model": "opencode-go/minimax-m2.5",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    }
+  },
+  "mcp": {
+   "context7": {
+      "type": "local",
+      "enabled": true,
+      "command": ["npx", "-y", "@upstash/context7-mcp"],
+      "environment": {
+      "CONTEXT7_API_KEY": "token_here"
+      }
+    },
+    "semantic-search": {
+      "type": "local",
+      "enabled": true,
+      "command": ["npx", "-y", "@modelcontextprotocol/server-memory"],
+      "environment": {
+        "INDEX_PATH": "/home/kevin/.config/opencode/vector_db"
+      }
+    },
+    "gitea-mcp": {
+      "type": "local",
+      "enabled": false,
+      "command": [
+        "docker",
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITEA_ACCESS_TOKEN",
+        "-e",
+        "GITEA_HOST",
+        "gitea/gitea-mcp-server"
+      ],
+      "environment": {
+        "GITEA_ACCESS_TOKEN": "token_here",
+        "GITEA_HOST": "https://gitea.k3vinb5.dev"
+      }
+    },
+    "portainer-mcp": {
+      "type": "local",
+      "enabled": false,
+      "command": [
+        "/home/kevin/mcps/portainer/portainer-mcp",
+        "-server",
+        "162.246.17.147:9443",
+        "-token",
+        "token_here",
+        "-tools",
+        "tools.yaml",
+        "-disable-version-check",
+        "true"
+      ]
+    },
+    "openproject-mcp": {
+      "type": "local",
+      "enabled": false,
+      "command": [
+        "npm",
+        "--prefix",
+        "/home/kevin/mcps/openproject/mcp-openproject",
+        "start"
+      ]
+    }
+  }
+}

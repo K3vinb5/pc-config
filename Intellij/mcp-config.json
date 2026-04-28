@@ -1,0 +1,68 @@
+{
+  "servers": {
+    "context7": {
+      "type": "local",
+      "command": "npx",
+      "tools": [
+        "get-library-docs",
+        "resolve-library-id"
+      ],
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-25ae8b5c-5506-4e33-8795-abf42ad7354f"
+      ]
+    },
+    "gitea-mcp": {
+      "type": "local",
+      "command": "docker",
+      "tools": [
+        "*"
+      ],
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITEA_ACCESS_TOKEN",
+        "-e",
+        "GITEA_HOST",
+        "gitea/gitea-mcp-server"
+      ],
+      "env": {
+        "GITEA_ACCESS_TOKEN": "f5f75ead5f49efa69a89a8a5b5d8e235d0acae43",
+        "GITEA_HOST": "https://gitea.k3vinb5.dev"
+      }
+    },
+    "portainer-mcp": {
+      "type": "local",
+      "command": "/home/kevin/mcps/portainer/portainer-mcp",
+      "tools": [
+        "*"
+      ],
+      "args": [
+        "-server",
+        "162.246.17.147:9443",
+        "-token",
+        "ptr_6tDXFec0nSs6rfUGFtF4Fwe8He+YLZ8ICMJX3rlz+Uw=",
+        "-tools",
+        "tools.yaml",
+        "-disable-version-check",
+        "true"
+      ]
+    },
+    "openproject-mcp": {
+      "type": "local",
+      "command": "npm",
+      "tools": [
+        "*"
+      ],
+      "args": [
+        "--prefix",
+        "/home/kevin/mcps/openproject/mcp-openproject",
+        "start"
+      ]
+    }
+  }
+}
